@@ -1,7 +1,62 @@
 <!DOCTYPE html>
+<!--
+  Project 4 - CSUN google maps quiz
+  Vincent Watchinda
+
+  I was assigned Sustainbility Center (F4) and that's been included in my list of locations.
+
+  The extra functionalities I added are:
+  - randomized question order each game
+  - hint button that briefly highlights the correct area
+  - best time for perfect score stored with localStorage
+  - visual flash on map for correct / wrong answers
+-->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>CSUN Map Quiz (Project 4)</title>
+  <title>CSUN Map Quiz</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <h1>CSUN Map Quiz</h1>
+      <div class="topbar-info">
+        <span id="game-status">Double-click the map to start</span>
+        <span id="elapsed-time">Time: 0.0 s</span>
+        <span id="record-time">Best (perfect): --</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="sidebar">
+        <div class="card">
+          <div class="card-title">Current Question</div>
+          <div id="active-question" class="question-text"></div>
+          <button id="help-btn" class="btn">Hint</button>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Locations</div>
+          <ol id="location-list" class="question-list"></ol>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Results</div>
+          <div id="quiz-score" class="score-line">Score: 0 / 5</div>
+          <div id="quiz-summary" class="final-summary"></div>
+          <div id="quiz-duration" class="final-time"></div>
+          <button id="replay-btn" class="btn btn-secondary">Play Again</button>
+        </div>
+      </section>
+
+      <section class="map-area">
+        <div id="campus-map" class="map"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCzH87Vh6WSrJOy_QD7vKS8XoId6Bbp3AI&callback=initMap"></script>
+</body>
+</html>
